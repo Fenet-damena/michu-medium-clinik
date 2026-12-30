@@ -1,0 +1,260 @@
+import Link from 'next/link'
+import { DEV_PHONE, LANGS, PAGES, PHONE, getContent, href, type Lang, type PageId } from '@/lib/content'
+import { BookingForm } from './booking-form'
+
+const MAP_LINK = 'https://maps.google.com/?cid=9571480392554052834'
+const MAP_EMBED = 'https://maps.google.com/maps?cid=9571480392554052834&z=15&output=embed'
+const FACEBOOK = 'https://www.facebook.com/drsegnimichuMC'
+
+function Icon({ d }: { d: string }) {
+  return (
+    <span className="ring">
+      <svg aria-hidden="true" viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="#002C53" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d={d} />
+      </svg>
+    </span>
+  )
+}
+
+function Doctor({ alt }: { alt: string }) {
+  return (
+    <div className="arch">
+      <img src="/michu/doctor.webp" alt={alt} width={698} height={1042} />
+    </div>
+  )
+}
+
+export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
+  const { t, services, why, values, expertise, steps } = getContent(lang)
+  const labels: Record<PageId, string> = { home: t.navHome, about: t.navAbout, services: t.navServices, appointment: t.navBook, contact: t.navContact }
+  const to = (p: PageId) => href(lang, p)
+  const doctorAlt = `${t.doctor}, ${t.role}`
+  const navLinks = PAGES.map((p) => (
+    <Link key={p} href={to(p)} aria-current={p === page ? 'page' : undefined}>{labels[p]}</Link>
+  ))
+  const intro = (title: string, text: string) => (
+    <section className="navy">
+      <div className="wrap stack">
+        <h1>{title}</h1>
+        <p className="lead soft" style={{ maxWidth: '36em' }}>{text}</p>
+      </div>
+    </section>
+  )
+
+  return (
+    <div className="site">
+      <a className="skip" href="#main">{t.skip}</a>
+      <header>
+        <div className="bar">
+          <Link className="brand" href={to('home')}>
+            <img src="/michu/mark.webp" alt="" width={48} height={48} />
+            {t.brand}
+          </Link>
+          <nav className="nav">{navLinks}</nav>
+          <div className="langs" role="group" aria-label={t.langLabel}>
+            {LANGS.map((l) => (
+              <a key={l.id} href={href(l.id, page)} lang={l.id} hrefLang={l.id} aria-current={l.id === lang ? 'true' : undefined}>{l.name}</a>
+            ))}
+          </div>
+          <details className="menu" key={page}>
+            <summary>{t.menu}</summary>
+            <nav>{navLinks}</nav>
+          </details>
+        </div>
+      </header>
+
+      <main id="main">
+        {page === 'home' && (
+          <>
+            <section className="navy">
+              <div className="wrap hero row">
+                <div className="stack" style={{ flex: '1 1 340px', gap: 24 }}>
+                  <h1>{t.tagline}</h1>
+                  <p className="lead soft" style={{ maxWidth: '32em' }}>{t.heroText}</p>
+                  <p className="lead accent"><strong>{t.emerg}</strong></p>
+                  <div className="btns">
+                    <Link className="btn btn-gold" href={to('appointment')}>{t.book}</Link>
+                    <a className="btn btn-light" href={`tel:${PHONE}`}>{t.callNum}</a>
+                  </div>
+                </div>
+                <div className="stack" style={{ flex: '0 1 480px', margin: '0 auto', textAlign: 'center' }}>
+                  <Doctor alt={doctorAlt} />
+                  <p style={{ lineHeight: 1.4 }}><strong className="lead">{t.doctor}</strong><br /><span className="soft">{t.role}</span></p>
+                </div>
+              </div>
+            </section>
+
+            <section className="sky">
+              <div className="wrap row">
+                <div className="mark"><img src="/michu/mark.webp" alt="" width={400} height={400} /></div>
+                <div className="stack" style={{ flex: '1 1 340px' }}>
+                  <h2>{t.welcomeH}</h2>
+                  <p className="lead" style={{ maxWidth: '38em' }}>{t.welcome}</p>
+                  <p><Link className="textlink" href={to('about')}>{t.aboutH}</Link></p>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <div className="wrap stack" style={{ gap: 48 }}>
+                <div className="stack" style={{ gap: 12 }}><h2>{t.svcH}</h2><p className="lead soft">{t.svcSub}</p></div>
+                <div className="grid4">
+                  {services.slice(0, 4).map((s) => (
+                    <div key={s.id} className="stack" style={{ gap: 14 }}>
+                      <Icon d={s.icon} />
+                      <h3>{s.name}</h3>
+                      <p className="soft">{s.short}</p>
+                    </div>
+                  ))}
+                </div>
+                <div><Link className="btn btn-navy" href={to('services')}>{t.viewAll}</Link></div>
+              </div>
+            </section>
+
+            <section className="navy">
+              <div className="wrap row">
+                <img className="team" src="/michu/team.webp" alt="" width={606} height={405} loading="lazy" />
+                <div className="stack" style={{ flex: '1 1 360px', gap: 32 }}>
+                  <div className="stack" style={{ gap: 10 }}><h2>{t.whyH}</h2><p className="lead soft">{t.whySub}</p></div>
+                  <div className="grid4" style={{ gap: '24px 32px' }}>
+                    {why.map((w) => (
+                      <div key={w.title}><h3 className="accent" style={{ fontSize: 21 }}>{w.title}</h3><p className="soft">{w.text}</p></div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+
+        {page === 'about' && (
+          <>
+            {intro(t.aboutH, t.aboutSub)}
+            <section className="sky">
+              <div className="wrap stack" style={{ gap: 56 }}>
+                <p style={{ maxWidth: '36em', fontSize: 'clamp(20px,2.2vw,27px)', lineHeight: 1.5, fontWeight: 500, color: 'var(--navy)' }}>{t.aboutIntro}</p>
+                <div className="grid2">
+                  <div className="stack"><h2 style={{ fontSize: 34 }}>{t.missionH}</h2><p>{t.mission}</p></div>
+                  <div className="stack"><h2 style={{ fontSize: 34 }}>{t.visionH}</h2><p>{t.vision}</p></div>
+                </div>
+              </div>
+            </section>
+            <section>
+              <div className="wrap stack" style={{ gap: 40 }}>
+                <h2>{t.valuesH}</h2>
+                <div className="grid4">
+                  {values.map((v) => (
+                    <div key={v.title} className="value"><h3>{v.title}</h3><p className="soft">{v.text}</p></div>
+                  ))}
+                </div>
+              </div>
+            </section>
+            <section className="navy">
+              <div className="wrap row">
+                <div style={{ flex: '0 1 400px', margin: '0 auto' }}><Doctor alt={doctorAlt} /></div>
+                <div className="stack" style={{ flex: '1 1 380px' }}>
+                  <h2>{t.meetH}</h2>
+                  <p style={{ lineHeight: 1.4 }}><strong className="accent" style={{ fontSize: 25 }}>{t.doctor}</strong><br />{t.role}</p>
+                  <p className="soft">{t.bio1}</p>
+                  <h3 style={{ fontSize: 21 }}>{t.expH}</h3>
+                  <ul className="dots" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))' }}>
+                    {expertise.map((x) => <li key={x}>{x}</li>)}
+                  </ul>
+                  <p className="soft">{t.bio2}</p>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+
+        {page === 'services' && (
+          <>
+            {intro(t.svcH, t.svcPageSub)}
+            <section>
+              <div className="wrap" style={{ paddingTop: 32 }}>
+                {services.map((s) => (
+                  <article key={s.id} id={s.id} className="service">
+                    <Icon d={s.icon} />
+                    <div className="stack" style={{ gap: 10 }}><h2>{s.full}</h2><p className="soft">{s.desc}</p></div>
+                    <ul className="dots">{s.items.map((x) => <li key={x}>{x}</li>)}</ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+
+        {page === 'appointment' && (
+          <>
+            {intro(t.bookH, t.bookSub)}
+            <section className="gold">
+              <div className="wrap row" style={{ alignItems: 'flex-start' }}>
+                <ol className="steps">
+                  {steps.map((s, n) => <li key={s}><span>{n + 1}</span>{s}</li>)}
+                </ol>
+                <BookingForm t={t} services={services.map((s) => ({ id: s.id, name: s.full }))} />
+              </div>
+            </section>
+          </>
+        )}
+
+        {page === 'contact' && (
+          <>
+            {intro(t.contactH, t.contactSub)}
+            <section>
+              <div className="wrap row">
+                <div className="grid2" style={{ flex: '1 1 480px', gridTemplateColumns: 'repeat(auto-fit,minmax(min(270px,100%),1fr))', gap: '40px 28px' }}>
+                  <div><h3>{t.addrH}</h3><p>{t.addr}<br />{t.addr2}</p><p className="soft">{t.parking}</p><a className="textlink" href={MAP_LINK}>{t.map}</a></div>
+                  <div><h3>{t.phoneH}</h3><a className="textlink" style={{ fontSize: 22 }} href={`tel:${PHONE}`}>0916182828</a><p>{t.emergNum}</p><p className="soft">{t.emerg}</p></div>
+                  <div style={{ minWidth: 0 }}><h3>{t.emailH}</h3><p style={{ overflowWrap: 'anywhere', fontSize: 15 }}><a className="textlink" style={{ padding: '4px 0', fontWeight: 500 }} href="mailto:info@michumediumclinick.com">info@michumediumclinick.com</a><br /><a className="textlink" style={{ padding: '4px 0', fontWeight: 500 }} href="mailto:appointments@michumediumclinick.com">appointments@michumediumclinick.com</a></p><p className="soft">{t.emailNote}</p></div>
+                  <div><h3>{t.hoursH}</h3><p>{t.h1}<br />{t.h2}<br />{t.h3}</p></div>
+                </div>
+                <img className="poster" src="/michu/poster.webp" width={640} height={640} alt="Michu Clinic poster: Dr. Segni Feyisa, OB/GYN specialist, phone 0916182828, with a list of services" />
+              </div>
+            </section>
+            <iframe className="map" src={MAP_EMBED} title={t.addrH} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <section className="sky">
+              <div className="wrap stack">
+                <h2>{t.connectH}</h2>
+                <p className="lead">{t.connect}</p>
+                <p><a className="textlink lead" href={FACEBOOK}>Facebook @drsegnimichuMC</a></p>
+              </div>
+            </section>
+          </>
+        )}
+
+        {page !== 'appointment' && (
+          <section className="gold">
+            <div className="wrap row" style={{ justifyContent: 'space-between' }}>
+              <div className="stack" style={{ flex: '1 1 380px', gap: 12 }}><h2 style={{ color: 'var(--navy)' }}>{t.ctaH}</h2><p className="lead" style={{ maxWidth: '34em' }}>{t.cta}</p></div>
+              <div className="btns">
+                <Link className="btn btn-navy" href={to('appointment')}>{t.book}</Link>
+                {page !== 'contact' && <Link className="btn btn-line" href={to('contact')}>{t.findUs}</Link>}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+
+      <footer className="navy foot">
+        <div className="wrap cols">
+          <div style={{ maxWidth: 280 }}>
+            <img className="logo" src="/michu/logo.webp" alt="Michu Medium Clinic" width={260} height={260} loading="lazy" />
+            <p style={{ marginTop: 12 }}>{t.tagline}</p>
+          </div>
+          <div className="col links"><strong>{t.quick}</strong>{navLinks}</div>
+          <div className="col"><strong>{t.infoH}</strong><a href={`tel:${PHONE}`}>0916182828</a><a href="mailto:info@michumediumclinick.com">info@michumediumclinick.com</a><span style={{ padding: '7px 0' }}>{t.addr}</span></div>
+          <div className="col"><strong>{t.follow}</strong><a href={FACEBOOK}>@drsegnimichuMC</a></div>
+          <div className="end">
+            <span>© {new Date().getFullYear()} {t.brand}. {t.rights}</span>
+            <span>{t.devBy} <strong style={{ fontSize: 16 }}>{t.devName}</strong>, <a href={`tel:+251${DEV_PHONE.slice(1)}`} style={{ display: 'inline-block' }}>{DEV_PHONE}</a></span>
+          </div>
+        </div>
+      </footer>
+      <div className="callbar">
+        <a className="btn btn-line" href={`tel:${PHONE}`}>{t.call}</a>
+        <Link className="btn btn-navy" href={to('appointment')}>{t.book}</Link>
+      </div>
+    </div>
+  )
+}
