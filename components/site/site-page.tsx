@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import Link from 'next/link'
 import { DEV_PHONE, LANGS, PAGES, PHONE, getContent, href, type Lang, type PageId } from '@/lib/content'
 import { SITE } from '@/lib/site'
@@ -30,16 +30,6 @@ const CLINIC = JSON.stringify({
 
 const TELEGRAM = 'https://t.me/drsegnimichu'
 
-function Icon({ d }: { d: string }) {
-  return (
-    <span className="ring">
-      <svg aria-hidden="true" viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d={d} />
-      </svg>
-    </span>
-  )
-}
-
 const BEAT = Array.from({ length: 6 }, (_, i) => `h90l12-10 12 10h22l8 10 14-62 16 78 12-26h20l14-14 16 14h${i === 5 ? 90 : 24}`).join('')
 
 function Heartbeat() {
@@ -55,6 +45,25 @@ function Rising({ text }: { text: string }) {
   return text.split(' ').map((w, i) => (
     <span key={i}><span className="word"><span style={{ animationDelay: `calc(var(--w, 0s) + ${120 + i * 90}ms)` }}>{w}</span></span>{' '}</span>
   ))
+}
+
+/** Large text whose words darken one by one as the visitor scrolls. */
+function Lit({ text }: { text: string }) {
+  const words = text.split(' ')
+  return <p className="lit">{words.map((w, i) => <span key={i} style={{ '--i': i / words.length } as CSSProperties}>{w} </span>)}</p>
+}
+
+/** The arch behind the doctor, repeated as open outlines: the shape the whole site is built on. */
+function Arches() {
+  return <span className="arches" aria-hidden="true"><i /><i /><i /><i /></span>
+}
+
+function Art({ d }: { d: string }) {
+  return (
+    <span className="art" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path pathLength={1} d={d} /></svg>
+    </span>
+  )
 }
 
 function Doctor({ alt, children }: { alt: string; children?: ReactNode }) {
@@ -84,8 +93,8 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
   const intro = (title: string, text: string) => (
     <section className="navy inner">
       <span className="drift" aria-hidden="true" />
-              <Particles />
-      <Mark className="ghost" />
+      <Particles />
+      <div className="niche" aria-hidden="true"><Arches /><Mark /></div>
       <div className="wrap stack">
         <h1><Rising text={title} /></h1>
         <p className="lead soft rise" style={{ maxWidth: '36em' }}>{text}</p>
@@ -99,8 +108,8 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: CLINIC }} />
       <a className="skip" href="#main">{t.skip}</a>
       {page === 'home' && <Intro />}
+      <span className="progress" aria-hidden="true" />
       <header className="top">
-        <span className="progress" aria-hidden="true" />
         <div className="bar">
           <Link className="brand" href={to('home')}>
             <span className="disc"><Mark /></span>
@@ -139,6 +148,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
                   </div>
                 </div>
                 <div className="heroart">
+                  <Arches />
                   <Doctor alt={doctorAlt}>
                     <p className="chip chip-a"><strong>{t.doctor}</strong>{t.role}</p>
                     <p className="chip chip-b">
@@ -156,13 +166,13 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
               <div className="ribbon"><div>{[...services, ...services, ...services, ...services].map((s, i) => <span key={i}>{s.name}</span>)}</div></div>
             </div>
 
-            <section className="sky">
+            <section className="sky welcome">
               <div className="wrap row">
                 <div className="mark"><i aria-hidden="true" /><i aria-hidden="true" /><Mark /></div>
                 <div className="stack" style={{ flex: '1 1 340px' }}>
                   <h2>{t.welcomeH}</h2>
-                  <p className="lead" style={{ maxWidth: '38em' }}>{t.welcome}</p>
-                  <p><Link className="textlink" href={to('about')}>{t.aboutH}</Link></p>
+                  <Lit text={t.welcome} />
+                  <p><Link className="btn btn-line" href={to('about')}>{t.aboutH}</Link></p>
                 </div>
               </div>
             </section>
@@ -203,20 +213,20 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
           <>
             {intro(t.aboutH, t.aboutSub)}
             <section className="sky">
-              <div className="wrap stack" style={{ gap: 56 }}>
-                <p style={{ maxWidth: '36em', fontSize: 'clamp(20px,2.2vw,27px)', lineHeight: 1.5, fontWeight: 500, color: 'var(--navy)' }}>{t.aboutIntro}</p>
-                <div className="grid2">
-                  <div className="stack"><h2 style={{ fontSize: 34 }}>{t.missionH}</h2><p>{t.mission}</p></div>
-                  <div className="stack"><h2 style={{ fontSize: 34 }}>{t.visionH}</h2><p>{t.vision}</p></div>
+              <div className="wrap aboutus">
+                <Lit text={t.aboutIntro} />
+                <div className="doors">
+                  <div className="door"><h2>{t.missionH}</h2><p>{t.mission}</p></div>
+                  <div className="door"><h2>{t.visionH}</h2><p>{t.vision}</p></div>
                 </div>
               </div>
             </section>
             <section>
-              <div className="wrap stack" style={{ gap: 40 }}>
+              <div className="wrap valuesrow">
                 <h2>{t.valuesH}</h2>
-                <div className="grid4">
+                <div className="flower">
                   {values.map((v) => (
-                    <div key={v.title} className="value"><h3>{v.title}</h3><p className="soft">{v.text}</p></div>
+                    <div key={v.title} className="petal"><h3>{v.title}</h3><p>{v.text}</p></div>
                   ))}
                 </div>
               </div>
@@ -243,12 +253,16 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
           <>
             {intro(t.svcH, t.svcPageSub)}
             <section>
-              <div className="wrap timeline" style={{ paddingTop: 32 }}>
-                {services.map((s) => (
-                  <article key={s.id} id={s.id} className="service">
-                    <Icon d={s.icon} />
-                    <div className="stack" style={{ gap: 10 }}><h2>{s.full}</h2><p className="soft">{s.desc}</p></div>
-                    <ul className="dots">{s.items.map((x) => <li key={x}>{x}</li>)}</ul>
+              <div className="wrap deck">
+                {services.map((s, n) => (
+                  <article key={s.id} id={s.id} className="card" style={{ '--n': n } as CSSProperties}>
+                    <Art d={s.icon} />
+                    <div className="stack">
+                      <h2>{s.full}</h2>
+                      <p className="lead">{s.desc}</p>
+                      <p><Link className="btn cardbtn" href={`${to('appointment')}#${s.id}`}>{t.book}</Link></p>
+                    </div>
+                    <ul className="ticks">{s.items.map((x) => <li key={x}>{x}</li>)}</ul>
                   </article>
                 ))}
               </div>
@@ -274,17 +288,19 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
           <>
             {intro(t.contactH, t.contactSub)}
             <section>
-              <div className="wrap row">
-                <div className="grid2" style={{ flex: '1 1 480px', gridTemplateColumns: 'repeat(auto-fit,minmax(min(270px,100%),1fr))', gap: '40px 28px' }}>
-                  <div><h3>{t.addrH}</h3><p>{t.addr}<br />{t.addr2}</p><p className="soft">{t.parking}</p><a className="textlink" href={MAP_LINK}>{t.map}</a></div>
-                  <div><h3>{t.phoneH}</h3><a className="textlink" style={{ fontSize: 22 }} href={`tel:${PHONE}`}>0916182828</a><p>{t.emergNum}</p><p className="soft">{t.emerg}</p></div>
-                  <div><h3>Telegram</h3><a className="textlink" style={{ fontSize: 20 }} href={TELEGRAM}>@drsegnimichu</a><p className="soft">{t.joinTg}</p></div>
-                  <div><h3>{t.hoursH}</h3><p>{t.h1}<br />{t.h2}<br />{t.h3}</p></div>
+              <div className="wrap board">
+                <div className="cell phone">
+                  <h2>{t.phoneH}</h2>
+                  <a className="big" href={`tel:${PHONE}`}>0916182828</a>
+                  <p>{t.emergNum}<br />{t.emerg}</p>
                 </div>
                 <img className="poster" src="/michu/poster.webp" width={640} height={640} alt="Michu Clinic poster: Dr. Segni Feyisa, OB/GYN specialist, phone 0916182828, with a list of services" />
+                <div className="cell hours"><h2>{t.hoursH}</h2><p>{t.h1}<br />{t.h2}<br />{t.h3}</p></div>
+                <div className="cell tg"><h2>Telegram</h2><p>{t.joinTg}</p><a className="textlink" href={TELEGRAM}>@drsegnimichu</a></div>
+                <div className="cell addr"><h2>{t.addrH}</h2><p>{t.addr}<br />{t.addr2}</p><p>{t.parking}</p><a className="textlink" href={MAP_LINK}>{t.map}</a></div>
               </div>
             </section>
-            <iframe className="map" src={MAP_EMBED} title={t.addrH} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <iframe className="map wrapmap" src={MAP_EMBED} title={t.addrH} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             <section className="sky">
               <div className="wrap stack">
                 <h2>{t.connectH}</h2>
@@ -301,9 +317,11 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
         )}
 
         {page !== 'appointment' && (
-          <section className="blue">
-            <div className="wrap row" style={{ justifyContent: 'space-between' }}>
-              <div className="stack" style={{ flex: '1 1 380px', gap: 12 }}><h2>{t.ctaH}</h2><p className="lead" style={{ maxWidth: '34em' }}>{t.cta}</p></div>
+          <section className="blue cta">
+            <Arches />
+            <div className="wrap">
+              <h2>{t.ctaH}</h2>
+              <p className="lead">{t.cta}</p>
               <div className="btns">
                 <Link className="btn btn-white" href={to('appointment')}>{t.book}</Link>
                 {page !== 'contact' && <Link className="btn btn-light" href={to('contact')}>{t.findUs}</Link>}
@@ -328,6 +346,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
             <span>{t.devBy} <strong style={{ fontSize: 16 }}>{t.devName}</strong>, <a href={`tel:+251${DEV_PHONE.slice(1)}`} style={{ display: 'inline-block' }}>{DEV_PHONE}</a></span>
           </div>
         </div>
+        <p className="giant" aria-hidden="true">{{ en: 'Michu', am: 'ሚቹ', om: 'Michuu' }[lang]}</p>
       </footer>
       <a className="ring-call" href={`tel:${PHONE}`} aria-label={t.callNum}>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" /></svg>

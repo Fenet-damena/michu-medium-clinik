@@ -3,14 +3,14 @@
 import { useEffect } from 'react'
 
 const TARGETS =
-  'main h2, main .lead, main .value, main .service, main .reasons > div, main .mark, main .grid2 > div, main .steps li, main .form, main .poster, main .meet, main .btns, main .pin .btn, main .photo'
+  'main h2, main .lead, main .petal, main .door, main .cell, main .reasons > div, main .mark, main .steps li, main .form, main .poster, main .meet, main .btns, main .pin .btn, main .photo'
 
 /** Brings content in as the visitor scrolls. Without JavaScript, or with reduced motion, everything is simply visible. */
 export function Motion({ page }: { page: string }) {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
     const waiting = [...document.querySelectorAll<HTMLElement>(TARGETS)].filter(
-      (el) => el.getBoundingClientRect().top > innerHeight * 0.92 && !el.parentElement?.closest('.form, .tile, .service'),
+      (el) => el.getBoundingClientRect().top > innerHeight * 0.92 && !el.parentElement?.closest('.form, .tile, .card'),
     )
     const seen = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
@@ -41,7 +41,7 @@ export function Motion({ page }: { page: string }) {
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return
     const rest = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '120px' })
-    const parts = [...document.querySelectorAll('.heroband, .inner, .strip, .sky, .blue')]
+    const parts = [...document.querySelectorAll('.heroband, .inner, .strip, .sky, .blue, .foot')]
     parts.forEach((el) => rest.observe(el))
     return () => { rest.disconnect(); parts.forEach((el) => el.classList.remove('off')) }
   }, [page])

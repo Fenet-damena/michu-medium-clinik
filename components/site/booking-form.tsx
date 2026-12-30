@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { PHONE, type Text } from '@/lib/content'
 
 const REQUIRED = ['name', 'phone', 'date', 'time', 'service']
@@ -9,6 +9,13 @@ const REQUIRED = ['name', 'phone', 'date', 'time', 'service']
 export function BookingForm({ t, services }: { t: Text; services: { id: string; name: string; option: string }[] }) {
   const [missing, setMissing] = useState<string[]>([])
   const [done, setDone] = useState(false)
+  const service = useRef<HTMLSelectElement>(null)
+
+  // Coming from a service's own button: that service is already chosen
+  useEffect(() => {
+    const id = location.hash.slice(1)
+    if (service.current && services.some((s) => s.id === id)) service.current.value = id
+  }, [services])
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -48,7 +55,7 @@ export function BookingForm({ t, services }: { t: Text; services: { id: string; 
       </div>
       <label className="field">
         <span>{t.fService} *</span>
-        <select {...props('service')} defaultValue="">
+        <select ref={service} {...props('service')} defaultValue="">
           <option value="">{t.fSelect}</option>
           {services.map((s) => <option key={s.id} value={s.id}>{s.option}</option>)}
         </select>
