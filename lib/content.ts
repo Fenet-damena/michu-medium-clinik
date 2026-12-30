@@ -108,6 +108,8 @@ export function getContent(lang: Lang) {
       name: s.name[i],
       short: s.short?.[i] ?? '',
       full: (s.full ?? s.name)[i],
+      // For the booking list: this language, then the other two in brackets
+      option: `${s.name[i]} (${s.name.filter((_, n) => n !== i).join(' / ')})`,
       desc: s.desc[i],
       items: s.items.map((x) => x[i]),
     })),

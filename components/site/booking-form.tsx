@@ -6,7 +6,7 @@ import { PHONE, type Text } from '@/lib/content'
 const REQUIRED = ['name', 'phone', 'date', 'time', 'service']
 
 /** Opens a ready-written text message to the clinic. The patient presses Send; nothing is stored. */
-export function BookingForm({ t, services }: { t: Text; services: { id: string; name: string }[] }) {
+export function BookingForm({ t, services }: { t: Text; services: { id: string; name: string; option: string }[] }) {
   const [missing, setMissing] = useState<string[]>([])
   const [done, setDone] = useState(false)
 
@@ -50,7 +50,7 @@ export function BookingForm({ t, services }: { t: Text; services: { id: string; 
         <span>{t.fService} *</span>
         <select {...props('service')} defaultValue="">
           <option value="">{t.fSelect}</option>
-          {services.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          {services.map((s) => <option key={s.id} value={s.id}>{s.option}</option>)}
         </select>
       </label>
       <label className="field"><span>{t.fMsg}</span><textarea name="message" rows={4} /></label>

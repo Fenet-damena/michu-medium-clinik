@@ -197,7 +197,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
                 <ol className="steps">
                   {steps.map((s, n) => <li key={s}><span>{n + 1}</span>{s}</li>)}
                 </ol>
-                <BookingForm t={t} services={services.map((s) => ({ id: s.id, name: s.full }))} />
+                <BookingForm t={t} services={services.map((s) => ({ id: s.id, name: s.name, option: s.option }))} />
               </div>
             </section>
           </>
