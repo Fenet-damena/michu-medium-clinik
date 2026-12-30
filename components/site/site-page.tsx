@@ -18,8 +18,14 @@ function Icon({ d }: { d: string }) {
 
 function Doctor({ alt }: { alt: string }) {
   return (
-    <div className="arch">
-      <img src="/michu/doctor.webp" alt={alt} width={698} height={1042} />
+    <div className="portrait">
+      <svg className="arcs" aria-hidden="true" viewBox="0 0 600 700" fill="none" stroke="#E3B04B" strokeLinecap="round">
+        <path pathLength={1} strokeWidth="5" d="M52 640V330C52 190 164 78 304 78" />
+        <path pathLength={1} strokeWidth="2.5" d="M18 560V322C18 164 146 40 300 40C420 40 520 110 562 214" />
+        <path pathLength={1} strokeWidth="1.5" d="M582 330V650" />
+      </svg>
+      <div className="arch" />
+      <div className="cut"><img src="/michu/doctor.webp" alt={alt} width={698} height={1042} fetchPriority="high" /></div>
     </div>
   )
 }
@@ -33,7 +39,8 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
     <Link key={p} href={to(p)} aria-current={p === page ? 'page' : undefined}>{labels[p]}</Link>
   ))
   const intro = (title: string, text: string) => (
-    <section className="navy">
+    <section className="navy inner">
+      <img className="ghost" src="/michu/mark.webp" alt="" width={400} height={400} />
       <div className="wrap stack">
         <h1>{title}</h1>
         <p className="lead soft" style={{ maxWidth: '36em' }}>{text}</p>
@@ -44,7 +51,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
   return (
     <div className="site">
       <a className="skip" href="#main">{t.skip}</a>
-      <header>
+      <header className="top">
         <div className="bar">
           <Link className="brand" href={to('home')}>
             <img src="/michu/mark.webp" alt="" width={48} height={48} />
@@ -66,7 +73,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
       <main id="main">
         {page === 'home' && (
           <>
-            <section className="navy">
+            <section className="navy heroband">
               <div className="wrap hero row">
                 <div className="stack" style={{ flex: '1 1 340px', gap: 24 }}>
                   <h1>{t.tagline}</h1>
@@ -98,29 +105,27 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
             <section>
               <div className="wrap stack" style={{ gap: 48 }}>
                 <div className="stack" style={{ gap: 12 }}><h2>{t.svcH}</h2><p className="lead soft">{t.svcSub}</p></div>
-                <div className="grid4">
+                <div className="tiles">
                   {services.slice(0, 4).map((s) => (
-                    <div key={s.id} className="stack" style={{ gap: 14 }}>
-                      <Icon d={s.icon} />
-                      <h3>{s.name}</h3>
-                      <p className="soft">{s.short}</p>
-                    </div>
+                    <a key={s.id} className="tile" href={`${to('services')}#${s.id}`}>
+                      <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={s.icon} /></svg>
+                      <span><h3>{s.name}</h3><p>{s.short}</p></span>
+                    </a>
                   ))}
                 </div>
                 <div><Link className="btn btn-navy" href={to('services')}>{t.viewAll}</Link></div>
               </div>
             </section>
 
-            <section className="navy">
-              <div className="wrap row">
-                <img className="team" src="/michu/team.webp" alt="" width={606} height={405} loading="lazy" />
-                <div className="stack" style={{ flex: '1 1 360px', gap: 32 }}>
-                  <div className="stack" style={{ gap: 10 }}><h2>{t.whyH}</h2><p className="lead soft">{t.whySub}</p></div>
-                  <div className="grid4" style={{ gap: '24px 32px' }}>
-                    {why.map((w) => (
-                      <div key={w.title}><h3 className="accent" style={{ fontSize: 21 }}>{w.title}</h3><p className="soft">{w.text}</p></div>
-                    ))}
-                  </div>
+            <section className="navy why">
+              <div className="photo"><img src="/michu/team.webp" alt="" width={606} height={405} loading="lazy" /></div>
+              <div className="wrap stack">
+                <h2>{t.whyH}</h2>
+                <p className="lead soft">{t.whySub}</p>
+                <div className="reasons">
+                  {why.map((w) => (
+                    <div key={w.title}><h3>{w.title}</h3><p className="soft">{w.text}</p></div>
+                  ))}
                 </div>
               </div>
             </section>
@@ -151,13 +156,13 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
             </section>
             <section className="navy">
               <div className="wrap row">
-                <div style={{ flex: '0 1 400px', margin: '0 auto' }}><Doctor alt={doctorAlt} /></div>
+                <div className="meet" style={{ flex: '0 1 440px', margin: '0 auto' }}><Doctor alt={doctorAlt} /></div>
                 <div className="stack" style={{ flex: '1 1 380px' }}>
                   <h2>{t.meetH}</h2>
                   <p style={{ lineHeight: 1.4 }}><strong className="accent" style={{ fontSize: 25 }}>{t.doctor}</strong><br />{t.role}</p>
                   <p className="soft">{t.bio1}</p>
                   <h3 style={{ fontSize: 21 }}>{t.expH}</h3>
-                  <ul className="dots" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))' }}>
+                  <ul className="dots" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))', columnGap: 48 }}>
                     {expertise.map((x) => <li key={x}>{x}</li>)}
                   </ul>
                   <p className="soft">{t.bio2}</p>
