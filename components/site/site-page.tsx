@@ -1,6 +1,9 @@
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { DEV_PHONE, LANGS, PAGES, PHONE, getContent, href, type Lang, type PageId } from '@/lib/content'
 import { BookingForm } from './booking-form'
+import { Mark } from './mark'
+import { Motion } from './motion'
 
 const MAP_LINK = 'https://maps.google.com/?cid=9571480392554052834'
 const MAP_EMBED = 'https://maps.google.com/maps?cid=9571480392554052834&z=15&output=embed'
@@ -9,23 +12,42 @@ const FACEBOOK = 'https://www.facebook.com/drsegnimichuMC'
 function Icon({ d }: { d: string }) {
   return (
     <span className="ring">
-      <svg aria-hidden="true" viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="#002C53" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
         <path d={d} />
       </svg>
     </span>
   )
 }
 
-function Doctor({ alt }: { alt: string }) {
+const BEAT = Array.from({ length: 6 }, (_, i) => `h90l12-10 12 10h22l8 10 14-62 16 78 12-26h20l14-14 16 14h${i === 5 ? 90 : 24}`).join('')
+
+function Heartbeat() {
+  return (
+    <svg className="beat" aria-hidden="true" viewBox="0 0 1600 90" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" strokeLinejoin="round" strokeLinecap="round">
+      <path d={`M0 60${BEAT}`} strokeWidth="2" opacity=".28" />
+      <path className="run" d={`M0 60${BEAT}`} pathLength={1} strokeWidth="3.5" />
+    </svg>
+  )
+}
+
+function Rising({ text }: { text: string }) {
+  return text.split(' ').map((w, i) => (
+    <span key={i}><span className="word"><span style={{ animationDelay: `${120 + i * 90}ms` }}>{w}</span></span>{' '}</span>
+  ))
+}
+
+function Doctor({ alt, children }: { alt: string; children?: ReactNode }) {
   return (
     <div className="portrait">
-      <svg className="arcs" aria-hidden="true" viewBox="0 0 600 700" fill="none" stroke="#E3B04B" strokeLinecap="round">
+      <svg className="arcs" aria-hidden="true" viewBox="0 0 600 700" fill="none" stroke="currentColor" strokeLinecap="round">
         <path pathLength={1} strokeWidth="5" d="M52 640V330C52 190 164 78 304 78" />
         <path pathLength={1} strokeWidth="2.5" d="M18 560V322C18 164 146 40 300 40C420 40 520 110 562 214" />
         <path pathLength={1} strokeWidth="1.5" d="M582 330V650" />
       </svg>
+      <span className="pulse" aria-hidden="true"><i /><i /><i /></span>
       <div className="arch" />
       <div className="cut"><img src="/michu/doctor.webp" alt={alt} width={698} height={1042} fetchPriority="high" /></div>
+      {children}
     </div>
   )
 }
@@ -40,11 +62,13 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
   ))
   const intro = (title: string, text: string) => (
     <section className="navy inner">
-      <img className="ghost" src="/michu/mark.webp" alt="" width={400} height={400} />
+      <span className="drift" aria-hidden="true" />
+      <Mark className="ghost" />
       <div className="wrap stack">
-        <h1>{title}</h1>
-        <p className="lead soft" style={{ maxWidth: '36em' }}>{text}</p>
+        <h1><Rising text={title} /></h1>
+        <p className="lead soft rise" style={{ maxWidth: '36em' }}>{text}</p>
       </div>
+      <Heartbeat />
     </section>
   )
 
@@ -54,7 +78,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
       <header className="top">
         <div className="bar">
           <Link className="brand" href={to('home')}>
-            <img src="/michu/mark.webp" alt="" width={48} height={48} />
+            <span className="disc"><Mark /></span>
             {t.brand}
           </Link>
           <nav className="nav">{navLinks}</nav>
@@ -74,26 +98,37 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
         {page === 'home' && (
           <>
             <section className="navy heroband">
+              <span className="drift" aria-hidden="true" />
               <div className="wrap hero row">
                 <div className="stack" style={{ flex: '1 1 340px', gap: 24 }}>
-                  <h1>{t.tagline}</h1>
-                  <p className="lead soft" style={{ maxWidth: '32em' }}>{t.heroText}</p>
-                  <p className="lead accent"><strong>{t.emerg}</strong></p>
-                  <div className="btns">
-                    <Link className="btn btn-gold" href={to('appointment')}>{t.book}</Link>
+                  <h1><Rising text={t.tagline} /></h1>
+                  <p className="lead soft rise" style={{ maxWidth: '32em' }}>{t.heroText}</p>
+                  <p className="live rise"><i aria-hidden="true" />{t.emerg}</p>
+                  <div className="btns rise">
+                    <Link className="btn btn-white" href={to('appointment')}>{t.book}</Link>
                     <a className="btn btn-light" href={`tel:${PHONE}`}>{t.callNum}</a>
                   </div>
                 </div>
-                <div className="stack" style={{ flex: '0 1 480px', margin: '0 auto', textAlign: 'center' }}>
-                  <Doctor alt={doctorAlt} />
-                  <p style={{ lineHeight: 1.4 }}><strong className="lead">{t.doctor}</strong><br /><span className="soft">{t.role}</span></p>
+                <div className="heroart">
+                  <Doctor alt={doctorAlt}>
+                    <p className="chip chip-a"><strong>{t.doctor}</strong>{t.role}</p>
+                    <p className="chip chip-b">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4" /></svg>
+                      {why[1].title}
+                    </p>
+                  </Doctor>
                 </div>
               </div>
+              <Heartbeat />
             </section>
+
+            <div className="strip" aria-hidden="true">
+              <div>{[...services, ...services].map((s, i) => <span key={i}>{s.name}</span>)}</div>
+            </div>
 
             <section className="sky">
               <div className="wrap row">
-                <div className="mark"><img src="/michu/mark.webp" alt="" width={400} height={400} /></div>
+                <div className="mark"><Mark /></div>
                 <div className="stack" style={{ flex: '1 1 340px' }}>
                   <h2>{t.welcomeH}</h2>
                   <p className="lead" style={{ maxWidth: '38em' }}>{t.welcome}</p>
@@ -192,7 +227,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
         {page === 'appointment' && (
           <>
             {intro(t.bookH, t.bookSub)}
-            <section className="gold">
+            <section className="blue">
               <div className="wrap row" style={{ alignItems: 'flex-start' }}>
                 <ol className="steps">
                   {steps.map((s, n) => <li key={s}><span>{n + 1}</span>{s}</li>)}
@@ -229,12 +264,12 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
         )}
 
         {page !== 'appointment' && (
-          <section className="gold">
+          <section className="blue">
             <div className="wrap row" style={{ justifyContent: 'space-between' }}>
-              <div className="stack" style={{ flex: '1 1 380px', gap: 12 }}><h2 style={{ color: 'var(--navy)' }}>{t.ctaH}</h2><p className="lead" style={{ maxWidth: '34em' }}>{t.cta}</p></div>
+              <div className="stack" style={{ flex: '1 1 380px', gap: 12 }}><h2>{t.ctaH}</h2><p className="lead" style={{ maxWidth: '34em' }}>{t.cta}</p></div>
               <div className="btns">
-                <Link className="btn btn-navy" href={to('appointment')}>{t.book}</Link>
-                {page !== 'contact' && <Link className="btn btn-line" href={to('contact')}>{t.findUs}</Link>}
+                <Link className="btn btn-white" href={to('appointment')}>{t.book}</Link>
+                {page !== 'contact' && <Link className="btn btn-light" href={to('contact')}>{t.findUs}</Link>}
               </div>
             </div>
           </section>
@@ -244,7 +279,8 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
       <footer className="navy foot">
         <div className="wrap cols">
           <div style={{ maxWidth: 280 }}>
-            <img className="logo" src="/michu/logo.webp" alt="Michu Medium Clinic" width={260} height={260} loading="lazy" />
+            <Mark className="logo" />
+            <p className="wordmark">{t.brand}</p>
             <p style={{ marginTop: 12 }}>{t.tagline}</p>
           </div>
           <div className="col links"><strong>{t.quick}</strong>{navLinks}</div>
@@ -256,6 +292,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
           </div>
         </div>
       </footer>
+      <Motion page={`${lang}-${page}`} />
       <div className="callbar">
         <a className="btn btn-line" href={`tel:${PHONE}`}>{t.call}</a>
         <Link className="btn btn-navy" href={to('appointment')}>{t.book}</Link>

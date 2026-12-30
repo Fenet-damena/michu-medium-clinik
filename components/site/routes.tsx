@@ -8,7 +8,7 @@ type Props = { params: Promise<{ slug?: string[] }> }
 const SITE = process.env.NEXT_PUBLIC_SITE_URL
   ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
 
-export const siteViewport: Viewport = { themeColor: '#002C53' }
+export const siteViewport: Viewport = { themeColor: '#05245C' }
 
 /** The same five pages for one language, each built as its own HTML file. */
 export function routesFor(lang: Lang) {
