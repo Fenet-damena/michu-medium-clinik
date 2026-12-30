@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import { LANGS, PAGES, getContent, href, type Lang, type PageId } from '@/lib/content'
+import { SITE } from '@/lib/site'
 import { SitePage } from './site-page'
 
 type Props = { params: Promise<{ slug?: string[] }> }
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL
-  ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
 
 export const siteViewport: Viewport = { themeColor: '#05245C' }
 
@@ -30,12 +28,13 @@ export function routesFor(lang: Lang) {
         appointment: [t.bookH, t.bookSub],
         contact: [t.contactH, t.contactSub],
       }[page]
+      const fullTitle = page === 'home' ? `${t.brand} | ${t.doctor}, ${t.addr}` : `${title} | ${t.brand}`
       return {
         metadataBase: new URL(SITE),
-        title: `${title} | ${t.brand}`,
+        title: fullTitle,
         description,
-        alternates: { canonical: href(lang, page), languages: Object.fromEntries(LANGS.map((l) => [l.id, href(l.id, page)])) },
-        openGraph: { title: `${title} | ${t.brand}`, description, images: ['/michu/poster.webp'] },
+        alternates: { canonical: href(lang, page), languages: { ...Object.fromEntries(LANGS.map((l) => [l.id, href(l.id, page)])), 'x-default': href('en', page) } },
+        openGraph: { title: fullTitle, description, images: ['/michu/poster.webp'] },
         icons: { icon: '/michu/icon.png', apple: '/apple-icon.png' },
       }
     },

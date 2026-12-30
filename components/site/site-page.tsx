@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { DEV_PHONE, LANGS, PAGES, PHONE, getContent, href, type Lang, type PageId } from '@/lib/content'
+import { SITE } from '@/lib/site'
 import { BookingForm } from './booking-form'
 import { Intro } from './intro'
 import { Mark } from './mark'
@@ -9,6 +10,24 @@ import { Particles } from './particles'
 
 const MAP_LINK = 'https://maps.google.com/?cid=9571480392554052834'
 const MAP_EMBED = 'https://maps.google.com/maps?cid=9571480392554052834&z=15&output=embed'
+/** Clinic details in the form search engines read. Opening hours are left out until the clinic confirms them. */
+const CLINIC = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  '@id': `${SITE}/#clinic`,
+  name: 'Michu Medium Clinic',
+  alternateName: ['Michu Clinic', 'ሚቹ መካከለኛ ክሊኒክ', 'ሚቹ ክሊኒክ', 'Kilinika Michuu', 'Kilinika Giddu-galeessa Michuu'],
+  url: SITE,
+  image: `${SITE}/michu/poster.webp`,
+  logo: `${SITE}/apple-icon.png`,
+  telephone: PHONE,
+  medicalSpecialty: ['Gynecologic', 'Obstetric'],
+  address: { '@type': 'PostalAddress', streetAddress: 'Kebele 03, Wuha Limat', addressLocality: 'Nagelle Arsi', addressRegion: 'Oromia', addressCountry: 'ET' },
+  hasMap: 'https://maps.google.com/?cid=9571480392554052834',
+  sameAs: ['https://t.me/drsegnimichu'],
+  employee: { '@type': 'Person', name: 'Dr. Segni Feyisa', jobTitle: 'OB/GYN specialist' },
+})
+
 const TELEGRAM = 'https://t.me/drsegnimichu'
 
 function Icon({ d }: { d: string }) {
@@ -77,6 +96,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
 
   return (
     <div className="site">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: CLINIC }} />
       <a className="skip" href="#main">{t.skip}</a>
       {page === 'home' && <Intro />}
       <header className="top">
