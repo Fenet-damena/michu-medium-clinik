@@ -4,6 +4,7 @@ import { DEV_PHONE, LANGS, PAGES, PHONE, getContent, href, type Lang, type PageI
 import { BookingForm } from './booking-form'
 import { Mark } from './mark'
 import { Motion } from './motion'
+import { Particles } from './particles'
 
 const MAP_LINK = 'https://maps.google.com/?cid=9571480392554052834'
 const MAP_EMBED = 'https://maps.google.com/maps?cid=9571480392554052834&z=15&output=embed'
@@ -63,6 +64,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
   const intro = (title: string, text: string) => (
     <section className="navy inner">
       <span className="drift" aria-hidden="true" />
+              <Particles />
       <Mark className="ghost" />
       <div className="wrap stack">
         <h1><Rising text={title} /></h1>
@@ -76,6 +78,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
     <div className="site">
       <a className="skip" href="#main">{t.skip}</a>
       <header className="top">
+        <span className="progress" aria-hidden="true" />
         <div className="bar">
           <Link className="brand" href={to('home')}>
             <span className="disc"><Mark /></span>
@@ -99,6 +102,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
           <>
             <section className="navy heroband">
               <span className="drift" aria-hidden="true" />
+              <Particles />
               <div className="wrap hero row">
                 <div className="stack" style={{ flex: '1 1 340px', gap: 24 }}>
                   <h1><Rising text={t.tagline} /></h1>
@@ -211,7 +215,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
           <>
             {intro(t.svcH, t.svcPageSub)}
             <section>
-              <div className="wrap" style={{ paddingTop: 32 }}>
+              <div className="wrap timeline" style={{ paddingTop: 32 }}>
                 {services.map((s) => (
                   <article key={s.id} id={s.id} className="service">
                     <Icon d={s.icon} />

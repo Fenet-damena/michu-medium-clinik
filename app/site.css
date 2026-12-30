@@ -164,3 +164,29 @@ body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.6 var(--body);-we
 @media (max-width:1320px){.nav{gap:15px;font-size:15px}.brand{font-size:17px}.langs a{padding:0 7px;font-size:14px}}
 @media (min-width:821px) and (max-width:1120px){.nav{display:none}.menu{display:block}.langs{margin-left:auto}}
 @media (min-width:821px){.site:lang(om) .nav{gap:15px;font-size:15px}.site:lang(om) .brand{font-size:17px}.site:lang(om) .langs a{padding:0 7px;font-size:14px}}
+/* Second layer of movement. Each part is skipped by browsers that lack it, and by visitors who ask for less motion. */
+.particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.progress{position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,var(--navy),var(--blue),var(--ice));transform:scaleX(0);transform-origin:0 50%}
+.timeline{position:relative}.timeline .ring{position:relative;background:#fff;z-index:1}
+@media (min-width:821px){.timeline::before,.timeline::after{content:"";position:absolute;left:74px;top:90px;bottom:240px;width:4px;border-radius:4px;background:var(--line)}.timeline::after{background:linear-gradient(var(--ice),var(--blue));transform-origin:50% 0}}
+.blue{position:relative;overflow:hidden}.blue>.wrap{position:relative}
+.blue::before{content:"";position:absolute;right:-180px;top:50%;width:620px;aspect-ratio:1;margin-top:-310px;border-radius:50%;background:repeating-radial-gradient(circle,#ffffff24 0 2px,transparent 2px 46px)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.heroband .arch{transform:translate(calc(var(--mx,0)*-14px),calc(var(--my,0)*-10px))}
+.heroband .cut{transform:translate(calc(var(--mx,0)*-14px),calc(var(--my,0)*-10px))}
+.heroband .arcs{transform:translate(calc(var(--mx,0)*22px),calc(var(--my,0)*16px))}
+.heroband .chip-a{translate:calc(var(--mx,0)*26px) calc(var(--my,0)*18px)}.heroband .chip-b{translate:calc(var(--mx,0)*34px) calc(var(--my,0)*24px)}
+.heroband :is(.arch,.cut,.arcs){transition:transform .5s cubic-bezier(.2,.7,.2,1)}.heroband .chip{transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+.tile:hover{transform:perspective(900px) translateY(-10px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.tile:hover svg{transform:translate3d(0,0,0) scale(1.16)}
+}
+@media (prefers-reduced-motion:no-preference){
+.blue::before{animation:ripple 7s ease-in-out infinite alternate}@keyframes ripple{to{transform:scale(1.28) rotate(10deg)}}
+@view-transition{navigation:auto}
+@supports (animation-timeline:scroll()) and (animation-range:0% 100%){
+.progress{animation:grow linear both;animation-timeline:scroll(root)}@keyframes grow{to{transform:scaleX(1)}}
+.timeline::after{animation:fill linear both;animation-timeline:view();animation-range:entry 60% exit 10%}@keyframes fill{from{transform:scaleY(0)}}
+.heroart{animation:sink linear both;animation-timeline:scroll(root);animation-range:0 800px}@keyframes sink{to{transform:translateY(90px) scale(.93)}}
+.why .photo{animation:none}.why .photo img{height:124%;animation:pan linear both;animation-timeline:view()}@keyframes pan{from{transform:translateY(-19%)}to{transform:translateY(0)}}
+.mark{animation:turn linear both;animation-timeline:view();animation-range:entry 0% cover 50%}@keyframes turn{from{transform:rotate(-14deg) scale(.86)}}
+}}
