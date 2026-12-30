@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 
 const TARGETS =
-  'main h2, main .lead, main .tile, main .value, main .service, main .reasons > div, main .mark, main .grid2 > div, main .steps li, main .form, main .poster, main .meet, main .btns, main .photo'
+  'main h2, main .lead, main .value, main .service, main .reasons > div, main .mark, main .grid2 > div, main .steps li, main .form, main .poster, main .meet, main .btns, main .pin .btn, main .photo'
 
 /** Brings content in as the visitor scrolls. Without JavaScript, or with reduced motion, everything is simply visible. */
 export function Motion({ page }: { page: string }) {
@@ -36,6 +36,28 @@ export function Motion({ page }: { page: string }) {
       seen.disconnect()
       waiting.forEach((el) => el.classList.remove('move', 'wait'))
     }
+  }, [page])
+  // Rest looping animations while their section is off screen
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const rest = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '120px' })
+    const parts = [...document.querySelectorAll('.heroband, .inner, .strip, .sky, .blue')]
+    parts.forEach((el) => rest.observe(el))
+    return () => { rest.disconnect(); parts.forEach((el) => el.classList.remove('off')) }
+  }, [page])
+  // Tabbing through the sideways services: move the page so the focused card is on screen
+  useEffect(() => {
+    const rail = document.querySelector<HTMLElement>('.rail')
+    const track = rail?.querySelector<HTMLElement>('.track')
+    if (!rail || !track) return
+    const follow = (e: FocusEvent) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>('.tile')
+      if (!card || !card.matches(':focus-visible') || rail.offsetHeight < innerHeight * 1.5) return
+      const share = [...track.children].indexOf(card) / (track.children.length - 1)
+      scrollTo({ top: rail.getBoundingClientRect().top + scrollY + share * (rail.offsetHeight - innerHeight), behavior: 'instant' })
+    }
+    track.addEventListener('focusin', follow)
+    return () => track.removeEventListener('focusin', follow)
   }, [page])
   return null
 }

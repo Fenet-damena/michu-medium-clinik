@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { DEV_PHONE, LANGS, PAGES, PHONE, getContent, href, type Lang, type PageId } from '@/lib/content'
 import { BookingForm } from './booking-form'
+import { Intro } from './intro'
 import { Mark } from './mark'
 import { Motion } from './motion'
 import { Particles } from './particles'
@@ -9,7 +10,6 @@ import { Particles } from './particles'
 const MAP_LINK = 'https://maps.google.com/?cid=9571480392554052834'
 const MAP_EMBED = 'https://maps.google.com/maps?cid=9571480392554052834&z=15&output=embed'
 const TELEGRAM = 'https://t.me/drsegnimichu'
-const FACEBOOK = 'https://www.facebook.com/drsegnimichuMC'
 
 function Icon({ d }: { d: string }) {
   return (
@@ -34,7 +34,7 @@ function Heartbeat() {
 
 function Rising({ text }: { text: string }) {
   return text.split(' ').map((w, i) => (
-    <span key={i}><span className="word"><span style={{ animationDelay: `${120 + i * 90}ms` }}>{w}</span></span>{' '}</span>
+    <span key={i}><span className="word"><span style={{ animationDelay: `calc(var(--w, 0s) + ${120 + i * 90}ms)` }}>{w}</span></span>{' '}</span>
   ))
 }
 
@@ -78,6 +78,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
   return (
     <div className="site">
       <a className="skip" href="#main">{t.skip}</a>
+      {page === 'home' && <Intro />}
       <header className="top">
         <span className="progress" aria-hidden="true" />
         <div className="bar">
@@ -108,6 +109,9 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
                 <div className="stack" style={{ flex: '1 1 340px', gap: 24 }}>
                   <h1><Rising text={t.tagline} /></h1>
                   <p className="lead soft rise" style={{ maxWidth: '32em' }}>{t.heroText}</p>
+                  <p className="flip rise" aria-hidden="true">
+                    <span>{[...services, services[0]].map((s, i) => <b key={i}>{s.name}</b>)}</span>
+                  </p>
                   <p className="live rise"><i aria-hidden="true" />{t.emerg}</p>
                   <div className="btns rise">
                     <Link className="btn btn-white" href={to('appointment')}>{t.book}</Link>
@@ -128,12 +132,13 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
             </section>
 
             <div className="strip" aria-hidden="true">
-              <div>{[...services, ...services].map((s, i) => <span key={i}>{s.name}</span>)}</div>
+              <div className="ribbon back"><div>{[...services, ...services, ...services, ...services].map((s, i) => <span key={i}>{s.name}</span>)}</div></div>
+              <div className="ribbon"><div>{[...services, ...services, ...services, ...services].map((s, i) => <span key={i}>{s.name}</span>)}</div></div>
             </div>
 
             <section className="sky">
               <div className="wrap row">
-                <div className="mark"><Mark /></div>
+                <div className="mark"><i aria-hidden="true" /><i aria-hidden="true" /><Mark /></div>
                 <div className="stack" style={{ flex: '1 1 340px' }}>
                   <h2>{t.welcomeH}</h2>
                   <p className="lead" style={{ maxWidth: '38em' }}>{t.welcome}</p>
@@ -142,18 +147,20 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
               </div>
             </section>
 
-            <section>
-              <div className="wrap stack" style={{ gap: 48 }}>
-                <div className="stack" style={{ gap: 12 }}><h2>{t.svcH}</h2><p className="lead soft">{t.svcSub}</p></div>
-                <div className="tiles">
-                  {services.slice(0, 4).map((s) => (
+            <section className="rail">
+              <div className="pin">
+                <div className="wrap railhead">
+                  <div className="stack" style={{ gap: 12 }}><h2>{t.svcH}</h2><p className="lead soft">{t.svcSub}</p></div>
+                  <Link className="btn btn-navy" href={to('services')}>{t.viewAll}</Link>
+                </div>
+                <div className="track">
+                  {services.map((s) => (
                     <a key={s.id} className="tile" href={`${to('services')}#${s.id}`}>
-                      <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={s.icon} /></svg>
-                      <span><h3>{s.name}</h3><p>{s.short}</p></span>
+                      <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path pathLength={1} d={s.icon} /></svg>
+                      <span><h3>{s.name}</h3><p>{s.desc}</p></span>
                     </a>
                   ))}
                 </div>
-                <div><Link className="btn btn-navy" href={to('services')}>{t.viewAll}</Link></div>
               </div>
             </section>
 
@@ -251,7 +258,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
                 <div className="grid2" style={{ flex: '1 1 480px', gridTemplateColumns: 'repeat(auto-fit,minmax(min(270px,100%),1fr))', gap: '40px 28px' }}>
                   <div><h3>{t.addrH}</h3><p>{t.addr}<br />{t.addr2}</p><p className="soft">{t.parking}</p><a className="textlink" href={MAP_LINK}>{t.map}</a></div>
                   <div><h3>{t.phoneH}</h3><a className="textlink" style={{ fontSize: 22 }} href={`tel:${PHONE}`}>0916182828</a><p>{t.emergNum}</p><p className="soft">{t.emerg}</p></div>
-                  <div style={{ minWidth: 0 }}><h3>{t.emailH}</h3><p style={{ overflowWrap: 'anywhere', fontSize: 15 }}><a className="textlink" style={{ padding: '4px 0', fontWeight: 500 }} href="mailto:info@michumediumclinick.com">info@michumediumclinick.com</a><br /><a className="textlink" style={{ padding: '4px 0', fontWeight: 500 }} href="mailto:appointments@michumediumclinick.com">appointments@michumediumclinick.com</a></p><p className="soft">{t.emailNote}</p></div>
+                  <div><h3>Telegram</h3><a className="textlink" style={{ fontSize: 20 }} href={TELEGRAM}>@drsegnimichu</a><p className="soft">{t.joinTg}</p></div>
                   <div><h3>{t.hoursH}</h3><p>{t.h1}<br />{t.h2}<br />{t.h3}</p></div>
                 </div>
                 <img className="poster" src="/michu/poster.webp" width={640} height={640} alt="Michu Clinic poster: Dr. Segni Feyisa, OB/GYN specialist, phone 0916182828, with a list of services" />
@@ -267,7 +274,6 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
                     <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" style={{ marginRight: 10 }}><path d="M21 4L3 11l6 2.5L19 6l-7.5 9L17 20z M9 13.5V20l2.8-3.6" /></svg>
                     {t.joinTg}
                   </a>
-                  <a className="btn btn-line" href={FACEBOOK}>Facebook @drsegnimichuMC</a>
                 </div>
               </div>
             </section>
@@ -295,14 +301,17 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
             <p style={{ marginTop: 12 }}>{t.tagline}</p>
           </div>
           <div className="col links"><strong>{t.quick}</strong>{navLinks}</div>
-          <div className="col"><strong>{t.infoH}</strong><a href={`tel:${PHONE}`}>0916182828</a><a href="mailto:info@michumediumclinick.com">info@michumediumclinick.com</a><span style={{ padding: '7px 0' }}>{t.addr}</span></div>
-          <div className="col"><strong>{t.follow}</strong><a href={TELEGRAM}>Telegram @drsegnimichu</a><a href={FACEBOOK}>Facebook @drsegnimichuMC</a></div>
+          <div className="col"><strong>{t.infoH}</strong><a href={`tel:${PHONE}`}>0916182828</a><span style={{ padding: '7px 0' }}>{t.addr}</span></div>
+          <div className="col"><strong>{t.follow}</strong><a href={TELEGRAM}>Telegram @drsegnimichu</a></div>
           <div className="end">
             <span>© {new Date().getFullYear()} {t.brand}. {t.rights}</span>
             <span>{t.devBy} <strong style={{ fontSize: 16 }}>{t.devName}</strong>, <a href={`tel:+251${DEV_PHONE.slice(1)}`} style={{ display: 'inline-block' }}>{DEV_PHONE}</a></span>
           </div>
         </div>
       </footer>
+      <a className="ring-call" href={`tel:${PHONE}`} aria-label={t.callNum}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" /></svg>
+      </a>
       <Motion page={`${lang}-${page}`} />
       <div className="callbar">
         <a className="btn btn-line" href={`tel:${PHONE}`}>{t.call}</a>
