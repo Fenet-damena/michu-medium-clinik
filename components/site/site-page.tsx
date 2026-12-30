@@ -8,6 +8,7 @@ import { Particles } from './particles'
 
 const MAP_LINK = 'https://maps.google.com/?cid=9571480392554052834'
 const MAP_EMBED = 'https://maps.google.com/maps?cid=9571480392554052834&z=15&output=embed'
+const TELEGRAM = 'https://t.me/drsegnimichu'
 const FACEBOOK = 'https://www.facebook.com/drsegnimichuMC'
 
 function Icon({ d }: { d: string }) {
@@ -261,7 +262,13 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
               <div className="wrap stack">
                 <h2>{t.connectH}</h2>
                 <p className="lead">{t.connect}</p>
-                <p><a className="textlink lead" href={FACEBOOK}>Facebook @drsegnimichuMC</a></p>
+                <div className="btns">
+                  <a className="btn btn-navy" href={TELEGRAM}>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" style={{ marginRight: 10 }}><path d="M21 4L3 11l6 2.5L19 6l-7.5 9L17 20z M9 13.5V20l2.8-3.6" /></svg>
+                    {t.joinTg}
+                  </a>
+                  <a className="btn btn-line" href={FACEBOOK}>Facebook @drsegnimichuMC</a>
+                </div>
               </div>
             </section>
           </>
@@ -289,7 +296,7 @@ export function SitePage({ lang, page }: { lang: Lang; page: PageId }) {
           </div>
           <div className="col links"><strong>{t.quick}</strong>{navLinks}</div>
           <div className="col"><strong>{t.infoH}</strong><a href={`tel:${PHONE}`}>0916182828</a><a href="mailto:info@michumediumclinick.com">info@michumediumclinick.com</a><span style={{ padding: '7px 0' }}>{t.addr}</span></div>
-          <div className="col"><strong>{t.follow}</strong><a href={FACEBOOK}>@drsegnimichuMC</a></div>
+          <div className="col"><strong>{t.follow}</strong><a href={TELEGRAM}>Telegram @drsegnimichu</a><a href={FACEBOOK}>Facebook @drsegnimichuMC</a></div>
           <div className="end">
             <span>© {new Date().getFullYear()} {t.brand}. {t.rights}</span>
             <span>{t.devBy} <strong style={{ fontSize: 16 }}>{t.devName}</strong>, <a href={`tel:+251${DEV_PHONE.slice(1)}`} style={{ display: 'inline-block' }}>{DEV_PHONE}</a></span>
