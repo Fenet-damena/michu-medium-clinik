@@ -12,7 +12,7 @@ export const DEV_PHONE = '0966217113'
 
 const T = {
 sendNote: ['This opens a text message to the clinic. Press Send to finish.','ይህ ለክሊኒኩ የጽሑፍ መልዕክት (SMS) ይከፍታል። ለመጨረስ «ላክ» የሚለውን ይጫኑ።','Kun ergaa barreeffamaa (SMS) gara kilinikaatti banaa. Xumuruuf “Ergi” tuqaa.'],
-devBy: ['Website developed by','የድረ-ገጹ አበልጻጊ፦','Qopheessaa weebsaayitii:'], devName: ['Fenet Damena','Fenet Damena','Fenet Damena'],
+devBy: ['Website developed by','የድረ-ገጹ አበልጻጊ፦','Qopheessaa weebsaayitii:'], devName: ['LumaCrest','LumaCrest','LumaCrest'],
 skip: ['Skip to content','ወደ ይዘቱ ይሂዱ','Gara qabiyyeetti darbaa'], langLabel: ['Language','ቋንቋ','Afaan'], again: ['Edit the request','ጥያቄውን ያስተካክሉ','Gaaffii sirreessaa'],
 brand: ['Michu Medium Clinic','ሚቹ መካከለኛ ክሊኒክ','Kilinika Giddu-galeessa Michuu'],
 menu: ['Menu','ማውጫ','Baafata'], call: ['Call','ይደውሉ','Bilbilaa'], callNum: ['Call 0916182828','ይደውሉ 0916182828','Bilbilaa 0916182828'],

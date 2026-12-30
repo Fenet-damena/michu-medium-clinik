@@ -16,4 +16,4 @@ npm run build   # static site in out/
 
 Set `NEXT_PUBLIC_SITE_URL` to the final address if the site is not hosted on Vercel.
 
-Developed by Fenet Damena, 0966217113.
+Developed by LumaCrest, 0966217113.
