@@ -313,3 +313,4 @@ h2.wait{opacity:1;translate:0 30px;clip-path:inset(0 0 105% 0)}h2.move{transitio
 .cta h2{transform-origin:50% 100%}
 }}
 .off .arches i{animation-play-state:paused!important}
+.sendby{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;border-top:1px solid var(--line);padding-top:22px}.sendby h3{grid-column:1/-1}.sendby .btn{gap:10px;padding:0 18px}

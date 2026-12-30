@@ -12,7 +12,8 @@ npm run build   # static site in out/
 - **Pages:** `components/site/site-page.tsx`
 - **Styles:** `app/site.css`
 - **Pictures:** `public/michu/`
-- **Appointment form:** opens a ready-written SMS to 0916182828 on the visitor's phone. Nothing is stored.
+- **Appointment form:** opens a ready-written message. On a phone the visitor picks Telegram (@drsegniObgyne) or SMS (0916182828); on a computer it is Telegram. Nothing is stored.
+- **Map:** set `CLINIC_PIN` in `lib/site.ts` to the clinic's exact coordinates.
 
 Set `NEXT_PUBLIC_SITE_URL` to the final address if the site is not hosted on Vercel.
 

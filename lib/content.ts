@@ -8,10 +8,13 @@ export const LANGS: { id: Lang; name: string }[] = [
 ]
 export const PAGES: PageId[] = ['home', 'about', 'services', 'appointment', 'contact']
 export const PHONE = '+251916182828'
+/** The doctor's own Telegram, where appointment requests go. The public group is separate. */
+export const BOOKING_TELEGRAM = 'drsegniObgyne'
 export const DEV_PHONE = '0966217113'
 
 const T = {
-sendNote: ['This opens a text message to the clinic. Press Send to finish.','ይህ ለክሊኒኩ የጽሑፍ መልዕክት (SMS) ይከፍታል። ለመጨረስ «ላክ» የሚለውን ይጫኑ።','Kun ergaa barreeffamaa (SMS) gara kilinikaatti banaa. Xumuruuf “Ergi” tuqaa.'],
+sendNote: ['Your message is written for you. Press Send in the app to finish.','መልዕክቱ ተዘጋጅቶልዎታል። ለመጨረስ በመተግበሪያው ላይ «ላክ» የሚለውን ይጫኑ።','Ergaan keessan ni qophaa’a. Xumuruuf appii keessatti “Ergi” tuqaa.'],
+sendH: ['How do you want to send it?','በምን መላክ ይፈልጋሉ?','Maaliin erguu barbaaddu?'], viaTg: ['Send on Telegram','በቴሌግራም ይላኩ','Telegramiin ergaa'], viaSms: ['Send by SMS','በSMS ይላኩ','SMSiin ergaa'],
 devBy: ['Website developed by','የድረ-ገጹ አበልጻጊ፦','Qopheessaa weebsaayitii:'], devName: ['LumaCrest','LumaCrest','LumaCrest'],
 skip: ['Skip to content','ወደ ይዘቱ ይሂዱ','Gara qabiyyeetti darbaa'], langLabel: ['Language','ቋንቋ','Afaan'], again: ['Edit the request','ጥያቄውን ያስተካክሉ','Gaaffii sirreessaa'],
 brand: ['Michu Medium Clinic','ሚቹ መካከለኛ ክሊኒክ','Kilinika Giddu-galeessa Michuu'],
@@ -39,7 +42,7 @@ expH: ['Areas of expertise','የሙያ ዘርፎች','Dameelee ogummaa'],
 bio2: ['Dr. Segni is committed to creating a comfortable and supportive environment for all patients, ensuring that each woman receives personalized, comprehensive care tailored to her unique needs.','ዶ/ር ሰኚ ለሁሉም ታካሚዎች ምቹ እና ደጋፊ ሁኔታ ለመፍጠር ቁርጠኛ ናቸው፤ እያንዳንዷ ሴት ለራሷ ፍላጎት የሚስማማ የተሟላ እንክብካቤ እንድታገኝ ያደርጋሉ።','Dr. Segni dhukkubsattoota hundaaf haala mijataa fi deeggaraa uumuuf kutataadha; dubartiin hundi kunuunsa guutuu fedhii ishee dhuunfaatiif mijatu akka argattu ni mirkaneessa.'],
 bookH: ['Book an appointment','ቀጠሮ ይያዙ','Beellama qabadhaa'], bookSub: ['Fill out the form below and we’ll contact you to confirm your appointment','ከታች ያለውን ቅጽ ይሙሉ፤ ቀጠሮዎን ለማረጋገጥ እናገኝዎታለን','Unka armaan gadii guutaa; beellama keessan mirkaneessuuf isin quunnamna'],
 formH: ['Appointment request form','የቀጠሮ መጠየቂያ ቅጽ','Unka gaaffii beellamaa'], formSub: ['Please provide your information and preferred appointment details','እባክዎ መረጃዎን እና የሚመርጡትን የቀጠሮ ጊዜ ያስገቡ','Maaloo odeeffannoo keessanii fi yeroo beellamaa filattan galchaa'],
-fName: ['Full name','ሙሉ ስም','Maqaa guutuu'], fPhone: ['Phone number','ስልክ ቁጥር','Lakkoofsa bilbilaa'], fDate: ['Preferred date','የሚመርጡት ቀን','Guyyaa filattan'], fTime: ['Preferred time','የሚመርጡት ሰዓት','Sa’aatii filattan'], fService: ['Service needed','የሚፈልጉት አገልግሎት','Tajaajila barbaaddan'], fSelect: ['Select a service','አገልግሎት ይምረጡ','Tajaajila filadhaa'], fMsg: ['Additional message (optional)','ተጨማሪ መልዕክት (ካለዎት)','Ergaa dabalataa (yoo qabaattan)'], fSend: ['Submit appointment request','የቀጠሮ ጥያቄውን ይላኩ','Gaaffii beellamaa ergaa'],
+fName: ['Full name','ሙሉ ስም','Maqaa guutuu'], fPhone: ['Phone number','ስልክ ቁጥር','Lakkoofsa bilbilaa'], fDate: ['Preferred date','የሚመርጡት ቀን','Guyyaa filattan'], fTime: ['Preferred time','የሚመርጡት ሰዓት','Sa’aatii filattan'], fService: ['Service needed','የሚፈልጉት አገልግሎት','Tajaajila barbaaddan'], fSelect: ['Select a service','አገልግሎት ይምረጡ','Tajaajila filadhaa'], fMsg: ['Additional message (optional)','ተጨማሪ መልዕክት (ካለዎት)','Ergaa dabalataa (yoo qabaattan)'],
 fErr: ['Fill in every field marked with *.','በ * ምልክት የተደረገባቸውን ሁሉ ይሙሉ።','Bakkeewwan mallattoo * qaban hunda guutaa.'], fDone: ['Press Send in your message app to finish. If it didn’t open, call 0916182828.','ለመጨረስ በመልዕክት መተግበሪያዎ ላይ «ላክ» ይጫኑ። ካልተከፈተ ወደ 0916182828 ይደውሉ።','Xumuruuf appii ergaa keessan keessatti “Ergi” tuqaa. Yoo hin banamne, 0916182828 bilbilaa.'],
 contactH: ['Contact us','ያግኙን','Nu quunnamaa'], contactSub: ['Get in touch with us for appointments, inquiries, or any questions you may have','ለቀጠሮ፣ ለመረጃ ወይም ለማንኛውም ጥያቄ ያግኙን','Beellamaaf, odeeffannoof yookaan gaaffii kamiifuu nu quunnamaa'],
 addrH: ['Clinic address','የክሊኒኩ አድራሻ','Teessoo kilinikaa'], addr: ['Nagelle Arsi 03, Wuha Limat','ነገሌ አርሲ 03፣ ውሃ ልማት','Nageellee Arsii 03, Wuha Limat'], addr2: ['Nagelle Arsi, Ethiopia','ነገሌ አርሲ፣ ኢትዮጵያ','Nageellee Arsii, Itoophiyaa'], parking: ['Easy access with parking available','በቀላሉ የሚደረስበት፣ የመኪና ማቆሚያ ያለው','Salphaatti kan dhaqqabamu, bakka konkolaataa dhaabaa qaba'], map: ['Open in Google Maps','በGoogle Maps ይክፈቱ','Google Maps irratti banaa'],

@@ -1,15 +1,16 @@
 import type { CSSProperties, ReactNode } from 'react'
 import Link from 'next/link'
 import { DEV_PHONE, LANGS, PAGES, PHONE, getContent, href, type Lang, type PageId } from '@/lib/content'
-import { SITE } from '@/lib/site'
+import { CLINIC_PIN, SITE, TOWN } from '@/lib/site'
 import { BookingForm } from './booking-form'
 import { Intro } from './intro'
 import { Mark } from './mark'
 import { Motion } from './motion'
 import { Particles } from './particles'
 
-const MAP_LINK = 'https://maps.google.com/?cid=9571480392554052834'
-const MAP_EMBED = 'https://maps.google.com/maps?cid=9571480392554052834&z=15&output=embed'
+// Set CLINIC_PIN in lib/site.ts to put a pin on the clinic itself. Until then the map shows the town, with no pin.
+const MAP_LINK = CLINIC_PIN ? `https://www.google.com/maps/search/?api=1&query=${CLINIC_PIN}` : `https://www.google.com/maps/@${TOWN},15z`
+const MAP_EMBED = CLINIC_PIN ? `https://maps.google.com/maps?q=${CLINIC_PIN}&z=17&output=embed` : `https://maps.google.com/maps?ll=${TOWN}&z=15&output=embed`
 /** Clinic details in the form search engines read. Opening hours are left out until the clinic confirms them. */
 const CLINIC = JSON.stringify({
   '@context': 'https://schema.org',
@@ -23,7 +24,7 @@ const CLINIC = JSON.stringify({
   telephone: PHONE,
   medicalSpecialty: ['Gynecologic', 'Obstetric'],
   address: { '@type': 'PostalAddress', streetAddress: 'Kebele 03, Wuha Limat', addressLocality: 'Nagelle Arsi', addressRegion: 'Oromia', addressCountry: 'ET' },
-  hasMap: 'https://maps.google.com/?cid=9571480392554052834',
+  ...(CLINIC_PIN && { hasMap: MAP_LINK }),
   sameAs: ['https://t.me/drsegnimichu'],
   employee: { '@type': 'Person', name: 'Dr. Segni Feyisa', jobTitle: 'OB/GYN specialist' },
 })
